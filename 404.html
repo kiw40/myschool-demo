@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>MySchool</title>
+    <script>
+      (function () {
+        var path = location.pathname
+        var root = '/myschool-demo/'
+        if (path === '/myschool-demo' || path.indexOf(root) === 0) {
+          var rest = path.slice(root.length).replace(/\/$/, '')
+          var hash = location.hash
+          if (!hash && rest && rest !== 'index.html' && rest !== '404.html') hash = '#/' + rest
+          location.replace(root + location.search + hash)
+          return
+        }
+        location.replace('./' + location.search + location.hash)
+      })()
+    </script>
+  </head>
+  <body>
+    <p>Opening MySchool…</p>
+  </body>
+</html>
