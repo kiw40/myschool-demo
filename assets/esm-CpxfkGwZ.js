@@ -1,0 +1,1 @@
+import{r as a}from"./index-Bwph-am8.js";var r,t;!function(a){a.Dark="DARK",a.Light="LIGHT",a.Default="DEFAULT"}(r||(r={})),function(a){a.None="NONE",a.Slide="SLIDE",a.Fade="FADE"}(t||(t={}));var e=a("StatusBar");export{e as StatusBar,r as Style};

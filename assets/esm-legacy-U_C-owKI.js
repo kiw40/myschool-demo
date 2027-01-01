@@ -1,0 +1,1 @@
+System.register(["./index-legacy-BsbakTDt.js"],function(e,n){var r,t;return{setters:[function(e){r=e.r,t=e.x}],execute:function(){e("Share",r("Share",{web:function(){return t(function(){return n.import("./web-legacy-BBpI7Ntp.js").then(function(e){return function(){return new e.ShareWeb}})},void 0,n.meta.url)}}))}}});

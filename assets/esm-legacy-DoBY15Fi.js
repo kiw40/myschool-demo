@@ -1,0 +1,1 @@
+System.register(["./index-legacy-BsbakTDt.js"],function(t,e){var n,i,r;return t("Style",void 0),{setters:[function(t){n=t.r}],execute:function(){!function(t){t.Dark="DARK",t.Light="LIGHT",t.Default="DEFAULT"}(i||t("Style",i={})),function(t){t.None="NONE",t.Slide="SLIDE",t.Fade="FADE"}(r||(r={})),t("StatusBar",n("StatusBar"))}}});
