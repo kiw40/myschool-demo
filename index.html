@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script type="module" crossorigin src="./assets/polyfills-DvI3o7Xa.js"></script>
+
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" href="./icons/icon-180.png" />
@@ -12,11 +14,62 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="description" content="MySchool — offline-first school management for Ugandan schools" />
     <title>MySchool</title>
+    <style>html,body{color:#fff;background:#0f6b4c;min-height:100%;margin:0;font-family:Segoe UI,sans-serif}#root{min-height:100vh}.boot-splash{text-align:center;justify-content:center;align-items:center;min-height:100vh;padding:24px;display:flex}.boot-splash strong{margin-bottom:8px;font-size:28px;display:block}.boot-actions{flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px;display:flex}.boot-actions button,.boot-actions a{color:#0f6b4c;background:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:700;text-decoration:none}</style>
+    <script>
+      (function () {
+        var params = new URLSearchParams(location.search)
+        if (params.get('reset') !== '1') return
+        var finish = function () {
+          params.delete('reset')
+          var query = params.toString()
+          location.replace(location.pathname + (query ? '?' + query : '') + location.hash)
+        }
+        var jobs = []
+        if (window.caches && caches.keys) {
+          jobs.push(caches.keys().then(function (keys) {
+            return Promise.all(keys.map(function (key) { return caches.delete(key) }))
+          }))
+        }
+        if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+          jobs.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+            return Promise.all(regs.map(function (reg) { return reg.unregister() }))
+          }))
+        }
+        Promise.all(jobs).then(finish, finish)
+      })()
+    </script>
+    <script>
+      (function () {
+        var path = location.pathname.replace(/\/+$/, '')
+        if (!/\/dev-console$/.test(path)) return
+        var root = path.replace(/\/dev-console$/, '/')
+        if (location.hash !== '#/dev-console') location.replace(root + location.search + '#/dev-console')
+      })()
+    </script>
     <script src="./config.js"></script>
-    <script type="module" crossorigin src="./assets/index-Dza1AuZs.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-URdC2rw_.css">
+    <script type="module" crossorigin src="./assets/index-CjrtZEvA.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BA8LbT83.css">
+    <script type="module">import'data:text/javascript,if(!import.meta.resolve)throw Error("import.meta.resolve not supported")';import.meta.url;import("_").catch(()=>1);(async function*(){})().next();window.__vite_is_modern_browser=true</script>
+    <script type="module">!function(){if(window.__vite_is_modern_browser===true)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill");if(!e||"SCRIPT"!=e.tagName)for(var t=document.getElementsByTagName("script"),n=t.length;n--;){if(t[n].id=='vite-legacy-polyfill'){e=t[n];break}}var s=document.createElement("script");s.src=e.src,s.onload=function(){!function(){var e=document.getElementById('vite-legacy-entry');if(!e||"SCRIPT"!=e.tagName)for(var t=document.getElementsByTagName("script"),n=t.length;n--;){if(t[n].id=='vite-legacy-entry'){e=t[n];break}}System.import(e.getAttribute('data-src'))}()},document.body.appendChild(s)}();</script>
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
-    <div id="root"><p>Opening MySchool…</p></div>
+    <div id="root">
+      <div class="boot-splash">
+        <div>
+          <strong>MySchool</strong>
+          <p>Opening your school…</p>
+        </div>
+      </div>
+    </div>
+    <script>
+      window.setTimeout(function () {
+        var root = document.getElementById('root')
+        if (!root || root.getAttribute('data-ready') === '1') return
+        root.innerHTML = '<div class="boot-splash"><div><strong>MySchool could not open</strong><p>Reload the page, or clear the saved copy if an old version is stuck.</p><div class="boot-actions"><button type="button" onclick="location.reload()">Reload</button><a href="?reset=1">Clear cache</a></div></div></div>'
+      }, 10000)
+    </script>
+    <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>
+    <script nomodule crossorigin id="vite-legacy-polyfill" src="./assets/polyfills-legacy-Fdpf5lx4.js"></script>
+    <script nomodule crossorigin id="vite-legacy-entry" data-src="./assets/index-legacy-C5q1p1IG.js">!function(){var e=document.getElementById('vite-legacy-entry');if(!e||"SCRIPT"!=e.tagName)for(var t=document.getElementsByTagName("script"),n=t.length;n--;){if(t[n].id=='vite-legacy-entry'){e=t[n];break}}System.import(e.getAttribute('data-src'))}()</script>
   </body>
 </html>
